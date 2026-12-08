@@ -8,6 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Show repo layout
+        run: |
+          echo "--- files ---"
+          find . -path ./.git -prune -o -type f -print | head -60
+          echo "--- settings ---"
+          cat settings.gradle.kts
+          echo "--- app/build.gradle.kts (first 8 lines) ---"
+          head -8 app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -15,7 +23,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - run: gradle assembleDebug --no-daemon
+      - run: gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: LifeTrace-debug-apk
